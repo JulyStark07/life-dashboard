@@ -1,0 +1,33 @@
+{
+  "name": "life-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "tsc -p tsconfig.node.json && concurrently -k -n vite,tsc,electron -c blue,yellow,green \"vite\" \"tsc -p tsconfig.node.json --watch\" \"powershell -ExecutionPolicy Bypass -File scripts/dev-electron.ps1\"",
+    "build": "tsc -p tsconfig.node.json && vite build",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit",
+    "preview": "vite preview",
+    "sync:i": "powershell -ExecutionPolicy Bypass -File scripts/sync-to-i.ps1",
+    "install:win": "powershell -ExecutionPolicy Bypass -File scripts/npm-install.ps1",
+    "shortcut": "powershell -ExecutionPolicy Bypass -File scripts/create-desktop-shortcut.ps1"
+  },
+  "dependencies": {
+    "sql.js": "^1.13.0",
+    "electron": "^31.7.7",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.4"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.13",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3",
+    "vite": "^5.4.10",
+    "wait-on": "^8.0.3"
+  }
+}
